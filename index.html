@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;800&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+<title>₹1 Lakh Goal 2027</title>
+<style>
+:root{color-scheme:light;--bg:#eef3ee;--card:#fff;--ink:#14281d;--mut:#5b6e62;--line:#cfdcd2;--go:#17784a;--mark:#f2b705}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1a13;--card:#17261c;--ink:#e7f1ea;--mut:#9db3a4;--line:#2c4234;--go:#3fbf7f}}
+*{box-sizing:border-box}
+body{margin:0;padding:16px;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,sans-serif}
+main{max-width:520px;margin:auto}
+h1{font-size:1.5rem;margin:0 0 4px}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:12px}
+#total{font-size:2.4rem;font-weight:800}
+.mut{color:var(--mut);margin:4px 0}
+progress{width:100%;height:16px;accent-color:var(--go)}
+#timer{font-size:1.6rem;font-weight:700;font-variant-numeric:tabular-nums}
+input,button{font:inherit;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+input{width:100%;margin-bottom:8px}
+button{cursor:pointer}
+.save{background:var(--go);border-color:var(--go);color:#fff;width:100%;font-weight:700}
+#tabs,.grid{display:grid;gap:4px}
+#tabs{grid-template-columns:repeat(6,1fr);margin-bottom:10px}
+#tabs button{padding:8px 0}
+#tabs .on{background:var(--ink);color:var(--card)}
+.grid{grid-template-columns:repeat(7,minmax(0,1fr));text-align:center}
+.grid button{padding:4px 0;min-height:48px}
+.grid small{display:block;font-size:.65rem;font-weight:700;overflow:hidden}
+.grid .earned{background:var(--go);color:#fff}
+.grid .sel{outline:3px solid var(--mark)}
+
+body{font-family:Outfit,system-ui,sans-serif}
+.hero{background:linear-gradient(145deg,#0b3d2a,#17784a);color:#fff;border:0;padding:20px;border-radius:20px}
+.hero .mut{color:#d5eadf}
+.hero h1{font-size:1.2rem;font-weight:500}
+#total{font-size:3.2rem;color:#ffd34d;line-height:1.1}
+#blocks{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:14px 0}
+#blocks i{aspect-ratio:1;border-radius:50%;background:#ffffff26}
+#blocks i.full{background:#ffd34d;box-shadow:inset 0 0 0 2px #c99500}
+#stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#stats b{display:block;font-size:1.5rem}
+.row{display:flex;justify-content:space-between;margin-top:10px}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}
+h2{font-size:1.15rem;margin:8px 0}
+progress{height:10px}
+.restore{display:block;margin-top:8px}
+
+:root{--bg:#f6f2ff;--card:#fff;--ink:#241a4a;--mut:#655c87;--line:#e2d8fb;--go:#6d3fe0}
+@media(prefers-color-scheme:dark){:root{--bg:#120d26;--card:#1d1638;--ink:#f1edff;--mut:#b4a9d9;--line:#382c66;--go:#8356f0}}
+.hero{background:linear-gradient(140deg,#4b1fb8,#b1247f 60%,#d93a5e)}
+.hero .mut{color:#fff}
+#blocks i.full{background:#ffd34d}
+section:not(.hero){border-top:4px solid var(--go)}
+#stats div{background:#ff5c8a22;border-radius:10px;padding:10px}
+#stats div:nth-child(2){background:#ffb00026}
+#stats div:nth-child(3){background:#00b8a926}
+#stats div:nth-child(4){background:#3b82f626}
+#timer{color:var(--go)}
+.quick button{background:#ffb00026;font-weight:700}
+.save{background:linear-gradient(90deg,#6d3fe0,#c42b78);border:0}
+.grid .earned{background:#0b7d70;border-color:#0b7d70}
+.motto{margin:0 0 16px;padding:14px 12px;text-align:center;font:italic 700 1.6rem/1.35 "Playfair Display",Georgia,serif;color:#2a1055;background:linear-gradient(100deg,#ffe27a,#ffc83d);border-radius:14px;box-shadow:0 0 0 3px #ffffff80,0 6px 18px #0004}
+:root{--bg:#eef5ff;--card:#fff;--ink:#0d2444;--mut:#50658a;--line:#d2e1f7;--go:#1565d8}
+@media(prefers-color-scheme:dark){:root{--bg:#0a1424;--card:#12213a;--ink:#eaf2ff;--mut:#a0b6d8;--line:#27405f;--go:#2f7ae5}}
+.hero{background:linear-gradient(140deg,#08285c,#1565d8)}
+.motto{color:#08285c;background:linear-gradient(100deg,#ffd08a,#ff9f43)}
+#total{color:#ffb35c}
+#blocks i.full{background:#ff9f43;box-shadow:inset 0 0 0 2px #c96a08}
+.save{background:#c2540a}
+.grid .earned{background:#1565d8;border-color:#1565d8}
+.grid .sel{outline-color:#ff9f43}
+.motto{color:#fff;background:linear-gradient(100deg,#d6246e,#7b2ff7);box-shadow:0 0 0 3px #ffd34d,0 6px 20px #0006;text-shadow:0 2px 4px #0005}
+.motto{color:#fff;background:linear-gradient(100deg,#046c5c,#0a7d3c);box-shadow:0 0 0 3px #7dffd4,0 6px 20px #0006}
+.party{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:#0008;overflow:hidden;padding:20px}
+.party>div{position:relative;z-index:1;background:var(--card);color:var(--ink);padding:24px 32px;border-radius:18px;text-align:center}
+.party b{font-size:2rem}
+.party i{position:absolute;top:-20px;width:9px;height:16px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media(prefers-reduced-motion:reduce){.party i{display:none}}
+</style>
+</head>
+<body>
+<main>
+<section class="hero">
+  <p class="motto">Slow. Patient. Calm. Don’t overthink.</p>
+  <h1>My ₹1,00,000 goal</h1>
+  <div id="total"></div>
+  <p class="mut" id="left"></p>
+  <div id="blocks" aria-hidden="true"></div>
+  <p class="mut">Each coin is ₹1,000. 1 January to 30 June 2027.</p>
+  <progress id="bar" max="100000" value="0" aria-label="Goal progress"></progress>
+</section>
+
+<section>
+  <p class="mut" id="tlabel"></p>
+  <div id="timer"></div>
+</section>
+
+<section>
+  <label for="date">Date</label>
+  <input type="date" id="date" min="2027-01-01" max="2027-06-30">
+  <label for="amt">Total earned that day (₹)</label>
+  <input type="number" id="amt" min="0" inputmode="numeric" placeholder="Example: 500">
+  <div class="quick">
+    <button data-add="100">+ ₹100</button><button data-add="500">+ ₹500</button><button data-add="1000">+ ₹1,000</button>
+  </div>
+  <button class="save" id="save">Save amount</button>
+  <button id="del" style="width:100%;margin-top:8px;color:#d92d45;border-color:#d92d45;font-weight:700">Delete this day’s amount</button>
+  <p class="mut" id="msg" role="status"></p>
+</section>
+
+<section id="stats"></section>
+
+<section>
+  <div id="tabs"></div>
+  <h2 id="mname"></h2>
+  <div class="grid" id="cal"></div>
+  <p class="mut" id="msum"></p>
+</section>
+<section>
+  <h2>Monthly targets</h2>
+  <div id="months"></div>
+</section>
+
+<section>
+  <h2>Backup</h2>
+  <button class="save" id="pic">Download as image</button>
+  <button id="backup" style="margin-top:8px">Download backup file (for restore)</button>
+  <label class="restore">Restore from a backup file <input type="file" id="restore" accept=".json"></label>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='lakh2027', GOAL=100000;
+const START=new Date(2027,0,1), END=new Date(2027,6,1);
+const names=['January','February','March','April','May','June'];
+const rs=n=>'₹'+n.toLocaleString('en-IN');
+const iso=(m,d)=>`2027-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+let data={};
+try{data=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const now=new Date();
+let month=now>=START&&now<END?now.getMonth():0;
+$('date').value=now>=START&&now<END?iso(month,now.getDate()):'2027-01-01';
+
+function draw(){
+  const total=Object.values(data).reduce((a,b)=>a+b,0);
+  const left=Math.max(GOAL-total,0);
+  $('total').textContent=rs(total);
+  $('bar').value=total;
+  const today=new Date();today.setHours(0,0,0,0);
+  const days=Math.max(Math.round((END-(today>START?today:START))/864e5),0);
+  $('left').textContent=!left?'Goal reached. Well done!':
+    days?`${rs(left)} left. Earn about ${rs(Math.ceil(left/days))} a day.`:`${rs(left)} short of the goal.`;
+
+  $('tabs').innerHTML='';
+  names.forEach((n,i)=>{
+    const b=document.createElement('button');
+    b.textContent=n.slice(0,3);
+    if(i===month)b.className='on';
+    b.onclick=()=>{month=i;draw()};
+    $('tabs').append(b);
+  });
+
+  $('mname').textContent=names[month]+' 2027';
+  const cal=$('cal');
+  cal.innerHTML=['Su','Mo','Tu','We','Th','Fr','Sa'].map(d=>`<b>${d}</b>`).join('')
+    +'<span></span>'.repeat(new Date(2027,month,1).getDay());
+  let sum=0;
+  for(let d=1;d<=new Date(2027,month+1,0).getDate();d++){
+    const k=iso(month,d), v=data[k]||0, b=document.createElement('button');
+    sum+=v;
+    b.innerHTML=d+(v?`<small>${v}</small>`:'');
+    b.className=(v?'earned ':'')+($('date').value===k?'sel':'');
+    b.onclick=()=>{$('date').value=k;$('amt').value=v||'';$('msg').textContent='';draw();$('amt').focus()};
+    cal.append(b);
+  }
+  $('msum').textContent=`Earned this month: ${rs(sum)}`;
+
+  $('blocks').innerHTML=Array.from({length:100},(_,i)=>`<i class="${i<Math.floor(total/1000)?'full':''}"></i>`).join('');
+
+  const vals=Object.values(data);
+  let streak=0,run=0,prev=0;
+  Object.keys(data).sort().forEach(k=>{
+    const t=Date.parse(k);
+    run=t-prev===864e5?run+1:1;prev=t;streak=Math.max(streak,run);
+  });
+  $('stats').innerHTML=[['Days you earned',vals.length],['Best day',rs(Math.max(0,...vals))],
+    ['Average per earning day',rs(vals.length?Math.round(total/vals.length):0)],['Longest streak (days)',streak]]
+    .map(([l,v])=>`<div><b>${v}</b>${l}</div>`).join('');
+
+  $('months').innerHTML=names.map((n,i)=>{
+    const got=Object.keys(data).filter(k=>Number(k.slice(5,7))===i+1).reduce((a,k)=>a+data[k],0);
+    const aim=i<4?16667:16666;
+    return `<div class="row"><span>${n}${got>=aim?' ✅':''}</span><span>${rs(got)} of ${rs(aim)}</span></div><progress max="${aim}" value="${got}" aria-label="${n} progress"></progress>`;
+  }).join('');
+}
+
+function tick(){
+  const t=new Date();
+  const target=t<START?START:END;
+  let s=Math.max(Math.floor((target-t)/1000),0);
+  $('tlabel').textContent=t<START?'Challenge starts in':s?'Time left until 30 June ends':'Challenge finished';
+  $('timer').textContent=`${Math.floor(s/86400)}d ${Math.floor(s%86400/3600)}h ${Math.floor(s%3600/60)}m ${s%60}s`;
+}
+
+$('date').onchange=()=>{
+  const k=$('date').value;
+  $('amt').value=data[k]||'';
+  if(k>='2027-01-01'&&k<='2027-06-30')month=Number(k.slice(5,7))-1;
+  draw();
+};
+
+function celebrate(m){
+  const box=document.createElement('div');
+  box.className='party';
+  const text={10000:'Great start!',25000:'A quarter of the way!',50000:'Halfway there!',75000:'Three quarters done!'}[m];
+  box.innerHTML=`<div role="alert"><b>🎉 ${rs(m)}</b><p>${text}</p><button>Keep going</button></div>`;
+  const colours=['#ffd34d','#ff5c8a','#3bd6c6','#7b2ff7','#ff9f43'];
+  for(let i=0;i<90;i++){
+    const c=document.createElement('i');
+    c.style.cssText=`left:${Math.random()*100}%;background:${colours[i%5]};animation-delay:${Math.random()*1.5}s;animation-duration:${2+Math.random()*2}s`;
+    box.append(c);
+  }
+  box.querySelector('button').onclick=()=>box.remove();
+  document.body.append(box);
+}
+
+let armed='';
+$('del').onclick=()=>{
+  const k=$('date').value;
+  if(!data[k]){armed='';return $('msg').textContent='No saved amount on this date.'}
+  if(armed!==k){armed=k;return $('msg').textContent=`Press delete again to remove ${rs(data[k])} from ${k.split('-').reverse().join('-')}.`}
+  delete data[k];armed='';$('amt').value='';
+  try{localStorage.setItem(KEY,JSON.stringify(data));$('msg').textContent='Amount deleted.'}
+  catch(e){$('msg').textContent='This browser could not save the change.'}
+  draw();
+};
+
+$('save').onclick=()=>{
+  const k=$('date').value, raw=$('amt').value, v=Math.round(Number(raw));
+  if(!(k>='2027-01-01'&&k<='2027-06-30'))return $('msg').textContent='Choose a date from 1 January to 30 June 2027.';
+  if(raw===''||!(v>=0))return $('msg').textContent='Enter an amount of 0 or more.';
+  const sumAll=()=>Object.values(data).reduce((a,b)=>a+b,0);
+  const before=sumAll();
+  if(v)data[k]=v;else delete data[k];
+  const hit=[10000,25000,50000,75000].filter(m=>before<m&&sumAll()>=m).pop();
+  if(hit)celebrate(hit);
+  month=Number(k.slice(5,7))-1;
+  try{localStorage.setItem(KEY,JSON.stringify(data));$('msg').textContent='Amount saved.'}
+  catch(e){$('msg').textContent='This browser could not save. The amount will be lost on reload.'}
+  draw();
+};
+
+document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{
+  $('amt').value=Number($('amt').value)+Number(b.dataset.add);
+  $('msg').textContent='Press Save amount to keep it.';
+});
+$('pic').onclick=()=>{
+  const keys=Object.keys(data).sort(), total=keys.reduce((a,k)=>a+data[k],0);
+  const c=document.createElement('canvas');
+  c.width=800;c.height=330+Math.max(Math.ceil(keys.length/2),1)*40;
+  const x=c.getContext('2d');
+  const write=(t,px,py,size,col='#14285c')=>{x.fillStyle=col;x.font=`700 ${size}px system-ui,sans-serif`;x.fillText(t,px,py)};
+  x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
+  x.fillStyle='#08285c';x.fillRect(0,0,c.width,240);
+  write('My ₹1,00,000 goal',40,60,34,'#fff');
+  write(rs(total),40,140,68,'#ffd34d');
+  write(`${rs(Math.max(GOAL-total,0))} left`,40,185,28,'#fff');
+  write(`Saved on ${new Date().toLocaleDateString('en-GB')}`,40,220,20,'#fff');
+  write('Earnings by date',40,285,28);
+  if(!keys.length)write('No amounts saved yet.',40,330,22);
+  keys.forEach((k,i)=>write(`${k.split('-').reverse().join('-')}   ${rs(data[k])}`,40+(i%2)*380,330+Math.floor(i/2)*40,22));
+  c.toBlob(b=>{
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(b);a.download='lakh-goal-progress.png';a.click();
+  });
+};
+$('backup').onclick=()=>{
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));
+  a.download='lakh-goal-backup.json';a.click();
+};
+$('restore').onchange=async e=>{
+  try{
+    const d=JSON.parse(await e.target.files[0].text());
+    const ok=d&&Object.entries(d).every(([k,v])=>/^2027-0[1-6]-\d\d$/.test(k)&&Number.isInteger(v)&&v>0);
+    if(!ok)throw 0;
+    data=d;localStorage.setItem(KEY,JSON.stringify(data));
+    $('amt').value=data[$('date').value]||'';draw();
+    $('msg').textContent='Backup restored.';
+  }catch(x){$('msg').textContent='That file could not be restored. Choose your backup file.'}
+  $('msg').scrollIntoView({block:'center'});
+};
+
+$('amt').value=data[$('date').value]||'';
+draw();tick();setInterval(tick,1000);
+</script>
+</body>
+</html>
